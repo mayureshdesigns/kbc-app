@@ -23,7 +23,7 @@ export function TopWinners() {
   const display = [top3[1], top3[0], top3[2]];
 
   return (
-    <div className="grid grid-cols-3 gap-5">
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
       {display.map((c, i) => {
         const actualRank = i === 0 ? 2 : i === 1 ? 1 : 3;
         const colorIdx = actualRank - 1;

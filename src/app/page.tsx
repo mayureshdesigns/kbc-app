@@ -48,7 +48,7 @@ export default function Dashboard() {
         </p>
       </div>
 
-      <div className="grid grid-cols-4 gap-5">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         <StatCard
           label="Total Seasons"
           value="7"
@@ -87,8 +87,8 @@ export default function Dashboard() {
         <TopWinners />
       </div>
 
-      <div className="grid grid-cols-5 gap-5">
-        <div className="col-span-3 rounded-xl border border-border bg-card p-5">
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
+        <div className="lg:col-span-3 rounded-xl border border-border bg-card p-5">
           <h3 className="text-sm font-semibold mb-4 flex items-center gap-2">
             <Zap className="h-4 w-4 text-primary" />
             Prize Money by Season
@@ -122,7 +122,7 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="col-span-2 rounded-xl border border-border bg-card p-5">
+        <div className="lg:col-span-2 rounded-xl border border-border bg-card p-5">
           <h3 className="text-sm font-semibold mb-4">Question Categories</h3>
           <div className="space-y-3">
             {sortedCategories.slice(0, 7).map(([cat, count]) => (
@@ -149,7 +149,8 @@ export default function Dashboard() {
         <div className="px-5 py-4 border-b border-border">
           <h3 className="text-sm font-semibold">Recent Top Contestants</h3>
         </div>
-        <table className="w-full">
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-[600px]">
           <thead>
             <tr className="border-b border-border">
               <th className="text-left px-5 py-3 text-[11px] uppercase tracking-wider text-muted-foreground font-medium">Rank</th>
@@ -193,6 +194,7 @@ export default function Dashboard() {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   );

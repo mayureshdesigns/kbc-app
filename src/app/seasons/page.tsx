@@ -31,7 +31,7 @@ export default function SeasonsPage() {
               transition={{ duration: 0.3, delay: i * 0.05 }}
               className="rounded-xl border border-border bg-card overflow-hidden"
             >
-              <div className="p-5 border-b border-border flex items-center justify-between">
+              <div className="p-5 border-b border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
                   <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center">
                     <span className="text-lg font-bold text-primary">S{s.number}</span>
@@ -48,13 +48,13 @@ export default function SeasonsPage() {
                     </p>
                   </div>
                 </div>
-                <div className="text-right">
+                <div className="sm:text-right">
                   <p className="text-2xl font-bold text-primary">{formatCurrency(s.totalPrizeMoney)}</p>
                   <p className="text-xs text-muted-foreground">Total prize money</p>
                 </div>
               </div>
 
-              <div className="p-5 grid grid-cols-3 gap-4">
+              <div className="p-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="rounded-lg bg-secondary/30 p-3">
                   <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Host</p>
                   <p className="text-sm font-medium mt-1">{s.host}</p>

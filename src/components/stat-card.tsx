@@ -25,7 +25,7 @@ export function StatCard({ label, value, subtitle, icon: Icon, delay = 0 }: Stat
           <p className="text-xs uppercase tracking-widest text-muted-foreground">
             {label}
           </p>
-          <p className="mt-2 text-3xl font-bold text-foreground">{value}</p>
+          <p className="mt-2 text-2xl sm:text-3xl font-bold text-foreground">{value}</p>
           {subtitle && (
             <p className="mt-1 text-xs text-primary/80">{subtitle}</p>
           )}

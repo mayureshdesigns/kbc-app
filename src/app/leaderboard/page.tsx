@@ -30,7 +30,7 @@ export default function LeaderboardPage() {
         </p>
       </div>
 
-      <div className="flex items-center gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-4">
         <div className="relative flex-1 max-w-sm">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <input
@@ -41,7 +41,7 @@ export default function LeaderboardPage() {
             className="w-full rounded-lg border border-border bg-card pl-10 pr-4 py-2.5 text-sm outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 transition-all"
           />
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-2 flex-wrap">
           <button
             onClick={() => setSeasonFilter(null)}
             className={`px-3 py-2 rounded-lg text-xs font-medium transition-all ${
@@ -69,7 +69,8 @@ export default function LeaderboardPage() {
       </div>
 
       <div className="rounded-xl border border-border bg-card overflow-hidden">
-        <table className="w-full">
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-[900px]">
           <thead>
             <tr className="border-b border-border">
               <th className="text-left px-5 py-3.5 text-[11px] uppercase tracking-wider text-muted-foreground font-medium">Rank</th>
@@ -136,6 +137,7 @@ export default function LeaderboardPage() {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   );

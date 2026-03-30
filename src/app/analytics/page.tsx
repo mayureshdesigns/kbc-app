@@ -85,7 +85,7 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Summary Stats */}
-      <div className="grid grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           { label: "Total Prize Money", value: formatCurrency(totalPrize) },
           { label: "Avg Prize / Season", value: formatCurrency(avgPrizePerSeason) },
@@ -105,7 +105,7 @@ export default function AnalyticsPage() {
         ))}
       </div>
 
-      <div className="grid grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {/* Prize Money Trend */}
         <div className="rounded-xl border border-border bg-card p-5">
           <h3 className="text-sm font-semibold flex items-center gap-2 mb-4">
@@ -165,7 +165,7 @@ export default function AnalyticsPage() {
         {/* Difficulty Distribution */}
         <div className="rounded-xl border border-border bg-card p-5">
           <h3 className="text-sm font-semibold mb-4">Difficulty Distribution</h3>
-          <div className="flex items-center gap-8 justify-center py-6">
+          <div className="flex flex-wrap items-center gap-8 justify-center py-6">
             {Object.entries(difficultyCounts).map(([diff, count]) => (
               <div key={diff} className="text-center">
                 <div className="relative mx-auto w-24 h-24">
@@ -236,7 +236,7 @@ export default function AnalyticsPage() {
                     transition={{ duration: 0.5 }}
                   />
                 </div>
-                <span className="text-xs text-muted-foreground w-24 text-right">{occ}</span>
+                <span className="text-xs text-muted-foreground w-24 text-right truncate">{occ}</span>
                 <span className="text-xs font-medium w-6 text-right">{count}</span>
               </div>
             ))}

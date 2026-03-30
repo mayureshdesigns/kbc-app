@@ -123,12 +123,12 @@ export default function QuestionsPage() {
             transition={{ duration: 0.2, delay: i * 0.02 }}
             className="rounded-xl border border-border bg-card p-5 hover:border-primary/20 transition-colors"
           >
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
               <div className="flex-1">
                 <p className="text-sm font-medium text-foreground leading-relaxed">
                   {q.text}
                 </p>
-                <div className="mt-3 grid grid-cols-2 gap-2">
+                <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {q.options.map((opt) => (
                     <div
                       key={opt}
@@ -144,7 +144,7 @@ export default function QuestionsPage() {
                   ))}
                 </div>
               </div>
-              <div className="flex flex-col items-end gap-2 shrink-0">
+              <div className="flex sm:flex-col items-start sm:items-end gap-2 shrink-0">
                 <span className={`text-[10px] px-2.5 py-1 rounded-full border font-medium ${difficultyColors[q.difficulty]}`}>
                   {q.difficulty}
                 </span>
@@ -153,7 +153,7 @@ export default function QuestionsPage() {
                 </span>
               </div>
             </div>
-            <div className="mt-3 pt-3 border-t border-border/50 flex items-center gap-4 text-[11px] text-muted-foreground">
+            <div className="mt-3 pt-3 border-t border-border/50 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
               <span>Season {q.season}</span>
               <span>Episode {q.episode}</span>
               <span>Year {q.year}</span>
